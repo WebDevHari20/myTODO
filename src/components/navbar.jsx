@@ -5,7 +5,7 @@ const Navbar = () => {
     <div>
       <nav className='flex justify-between bg-indigo-800 text-white py-2'>
         <div className="logo">
-          <span className='font-bold text-xl mx-9'>iTask</span>
+          <span className='font-bold text-xl mx-9'>HTask</span>
         </div>
         <ul className="mx-9 flex gap-8">
           <li className='hover:font-bold transition-all duration-200 cursor-pointer'>Home</li>
