@@ -11,6 +11,20 @@ function App() {
   const [todos, setTodos] = useState([])
   const [showFinished, setshowFinished] = useState(true)
 
+    let nameForDisplay = localStorage.getItem("name");
+
+  if (nameForDisplay <= 3) {
+  
+  // Prompt the user for input
+  let enteredName = prompt("Enter your name: "); 
+  
+  // Save the new name to Local Storage
+  localStorage.setItem("name", enteredName);
+  
+  // CRITICAL FIX: Update the variable we use for display!
+  nameForDisplay = enteredName; 
+}
+
   useEffect(() => {
     let todoString = localStorage.getItem("todos")
     if(todoString){
@@ -75,7 +89,7 @@ function App() {
     < >
     <Navbar/> 
        <div className="mx-3 md:container md:mx-auto my-5 rounded-xl p-5 bg-violet-100 min-h-[80vh] md:w-[35%]">
-        <h1 className='font-bold text-center text-3xl'>Hello 👋 Dimple - Manage your todos at one place</h1>
+        <h1 className='font-bold text-center text-3xl'>Hello 👋 {nameForDisplay} - Manage your todos at one place</h1>
          <div className="addTodo my-5 flex flex-col gap-4">
           <h2 className='text-2xl font-bold'>Add a Todo</h2>
           <div className="flex">
